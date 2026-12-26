@@ -18,7 +18,7 @@ Click a time to jump to that point in the video.
 
 | Time | Topic | Section |
 |---|---|---|
-| [0:00](https://www.youtube.com/watch?v=114i2Kz-LZA&t=0s) | Welcome, logistics, exams | – |
+| [0:00](https://www.youtube.com/watch?v=114i2Kz-LZA&t=0s) | Welcome, who it is for, logistics, exams | [0](#0-why-learn-this-ai-literacy) |
 | [12:42](https://www.youtube.com/watch?v=114i2Kz-LZA&t=762s) | Timeline: 2010s to agents | [1](#1-how-we-got-here) |
 | [16:56](https://www.youtube.com/watch?v=114i2Kz-LZA&t=1016s) | Tokenization (BPE at 27:58, special tokens at 31:40) | [2](#2-tokenization) |
 | [37:27](https://www.youtube.com/watch?v=114i2Kz-LZA&t=2247s) | One-hot, Word2vec | [3](#3-word-representation) |
@@ -33,6 +33,7 @@ Click a time to jump to that point in the video.
 > 💡 **Exam hint from the lecture:** the attention formula in [section 5](#5-self-attention) *"can be important"*. They call it probably the most important formula for Transformers. This lecture is also one of the hardest for the number of new concepts, so feeling overloaded is normal.
 
 ## Key Concepts
+- **AI literacy** — knowing how AI tools work, and what they are good and bad at, whatever your job.
 - **Token** — the unit of text a model reads (word, subword or character).
 - **Embedding** — a learned vector that represents a token.
 - **Hidden state** — an RNN's running summary of what it has read so far.
@@ -43,6 +44,19 @@ Click a time to jump to that point in the video.
 - **Causal mask** — stops a token from seeing future tokens.
 
 ## Explanation
+
+### 0. Why learn this: AI literacy
+
+[Around 2:00](https://www.youtube.com/watch?v=114i2Kz-LZA&t=120s) the lecturer names three groups the class is for: people aiming at a research career, people building personal projects, and **anyone who needs AI literacy**. Their point: whatever your role, knowing how these tools work is becoming increasingly important.
+
+It is a reason to take the course, not a technical part of the Transformer. But this lecture's ideas explain everyday LLM behaviour (these links are mine, not from the lecture):
+
+| From this lecture | What it helps you understand |
+|---|---|
+| Tokenization | why usage is priced per token, and why models can slip on spelling or counting letters |
+| Next-token prediction | why an answer can sound confident and still be wrong |
+| Attention's n × n table | why very long inputs cost more and run slower |
+| Softmax probabilities | why the same prompt can give different answers |
 
 ### 1. How we got here
 
