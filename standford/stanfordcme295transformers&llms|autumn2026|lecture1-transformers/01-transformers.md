@@ -38,6 +38,7 @@ Click a time to jump to that point in the video.
 - **Token** — the unit of text a model reads (word, subword or character).
 - **Parameter (weight)** — one adjustable number inside a model, set by training.
 - **Vocabulary** — the fixed list of all tokens a model knows, each with an ID number.
+- **Sequence length (n)** — how many tokens a text becomes.
 - **Embedding** — a learned vector that represents a token.
 - **Hidden state** — an RNN's running summary of what it has read so far.
 - **Self-attention** — each token builds its new vector as a weighted average over all tokens.
@@ -241,14 +242,44 @@ flowchart LR
     TX["Your text"] --> VO -- "IDs" --> EM["Embedding table<br/>ID and vector"] --> VE["Vectors"]
 ```
 
-The same sentence, *"A cute teddy bear is reading."*, in two real vocabularies:
+**Sequence length: how many tokens your text becomes**
 
-| Vocabulary | Size | Tokens for "teddy" | Sentence length |
-|---|---|---|---|
-| GPT-2 | 50,257 | `␣t` + `eddy` | 8 tokens |
-| `o200k_base` (newer OpenAI) | 200,019 | `␣teddy` | 7 tokens |
+It counts *tokens*, not words or letters, so the same text has a different length under a different vocabulary ([19:00](https://www.youtube.com/watch?v=114i2Kz-LZA&t=1140s)).
 
-This is the lecture's trade-off in action: here the bigger vocabulary gives the shorter sequence.
+*"A cute teddy bear is reading."*, measured with real vocabularies:
+
+| Vocabulary | Size | "teddy" becomes | Sequence length n | Attention scores (n × n) |
+|---|---|---|---|---|
+| Characters | ~100 | `t` `e` `d` `d` `y` | 29 | 841 |
+| GPT-2 | 50,257 | `␣t` `eddy` | 8 | 64 |
+| `o200k_base` (newer OpenAI) | 200,019 | `␣teddy` | 7 | 49 |
+
+**Why it matters**
+- **Speed:** attention compares every token with every token, so 2× the length means about 4× the scores.
+- **Cost:** API usage is priced per token.
+- **Limit:** the context window is a maximum number of tokens. GPT-2 stops at 1,024.
+
+**How the vocabulary changes it:** if a piece of text is in the vocabulary, it takes one token. If not, it is broken into smaller pieces that are.
+
+```mermaid
+flowchart LR
+    A["Piece of text"] --> B{"In the<br/>vocabulary?"}
+    B -- "yes" --> C["1 token<br/>short sequence"]
+    B -- "no" --> D["Split into smaller pieces<br/>longer sequence"]
+    D --> E["Slower, costs more,<br/>fills the context sooner"]
+```
+
+**Size is not everything: it must match your text.** GPT-2's vocabulary was built mostly from English:
+
+| Same meaning in | GPT-2 | `o200k_base` |
+|---|---|---|
+| English: A cute teddy bear is reading. | 8 | 7 |
+| French: Un ours en peluche mignon lit. | 11 | 9 |
+| Hindi: एक प्यारा टेडी बियर पढ़ रहा है। | **47** | **12** |
+
+The Hindi sentence is about 4× longer with GPT-2's vocabulary, so about 15× more attention scores. This is why the lecturer says to train the tokenizer on every language you need.
+
+**Why not an enormous vocabulary, then?** Each token needs its own row in the embedding table and its own output probability, so the model gets bigger, and rare tokens are seen too seldom to be learned well.
 
 **Special tokens** (names vary by model):
 
