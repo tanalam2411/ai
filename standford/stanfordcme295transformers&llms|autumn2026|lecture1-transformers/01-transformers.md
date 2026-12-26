@@ -39,6 +39,7 @@ Click a time to jump to that point in the video.
 - **Token** — the unit of text a model reads (word, subword or character).
 - **Parameter (weight)** — one adjustable number inside a model, set by training.
 - **Vocabulary** — the fixed list of all tokens a model knows, each with an ID number.
+- **Out-of-vocabulary (OOV)** — text that has no matching token in the model's vocabulary.
 - **Sequence length (n)** — how many tokens a text becomes.
 - **Embedding** — a learned vector that represents a token.
 - **Hidden state** — an RNN's running summary of what it has read so far.
@@ -313,6 +314,42 @@ The Hindi sentence is about 4× longer with GPT-2's vocabulary, so about 15× mo
 ```text
 [BOS] What a cute teddy bear ! [EOS] [PAD] [PAD] [PAD]
 ```
+
+**Out-of-vocabulary (OOV)**
+
+> My question: *"out of vocabulary? what does it mean, how it impacts etc"*
+
+The vocabulary is fixed before the model is used. If your text contains something that isn't on the list, it has no ID, so no vector, so the model can't read it. The usual fallback is `[UNK]`.
+
+The lecture's example ([32:00](https://www.youtube.com/watch?v=114i2Kz-LZA&t=1920s)), with a vocabulary of only `teddy`, `cute`, `bear`, `[UNK]`:
+
+```text
+"teddy bear"  →  teddy   bear
+"tedi bear"   →  [UNK]   bear      the word is lost
+```
+
+**Impact**
+- **Meaning is lost:** every unknown word becomes the same `[UNK]`. "I love **sushi**" and "I love **karate**" could both become "I love `[UNK]`".
+- **Worse answers:** the missing word is often the important one, such as a name, a product or a new term.
+- **Common causes:** typos, names, new slang, technical terms, other languages.
+
+**How each tokenizer copes**
+
+| Level | OOV risk | What happens to "tedi" |
+|---|---|---|
+| Word | high | `[UNK]` |
+| Subword | very low | GPT-2 gives `␣t` + `edi` |
+| Character | almost none | `t` `e` `d` `i` |
+
+```mermaid
+flowchart LR
+    A["Unknown word: tedi"] --> B["Word-level"] --> C["UNK<br/>meaning lost"]
+    A --> D["Subword"] --> E["t + edi<br/>all letters kept"]
+```
+
+**Today:** modern LLMs rarely hit true OOV, because their smallest units cover any text. The cost moves elsewhere: unusual words split into more tokens, so the sequence is longer.
+
+**Don't confuse it with not *knowing* something.** A model can read a new product name perfectly well (no OOV) and still know nothing about it.
 
 ### 3. Word representation
 

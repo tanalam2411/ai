@@ -18,6 +18,7 @@ Dated session entries, newest first.
 - "it also mentioned Model dont understand text. But didnt explained or introduced what is Model?" → answered in the note's background section.
 - "how does a vocabulary looks like - is it a dataset or table or what" → a fixed token ↔ ID list; see section 2 of the note.
 - "how does a model looks like for someone curious and heard model houndred of times" → files on disk, mostly one big file of numbers; see the background section.
+- "out of vocabulary? what does it mean, how it impacts etc" → text with no matching token; see section 2.
 
 **Next:** Finish watching Lecture 1 and add my own questions; then Lecture 2.
 
