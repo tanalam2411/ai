@@ -84,6 +84,47 @@ flowchart LR
 | Model | an architecture plus its learned parameters | GPT, Claude, Llama |
 | App | a product built around a model | ChatGPT, Claude Code |
 
+**What does a model physically look like?**
+
+> My question: *"how does a model looks like for someone curious and heard model houndred of times"*
+
+**Files on a disk.** Almost all of it is one big file of numbers. These are the main files of the real [GPT-2 (small)](https://huggingface.co/openai-community/gpt2/tree/main), free to download:
+
+| File | Size | What it is |
+|---|---|---|
+| `model.safetensors` | 548 MB | **the parameters**: about 124 million learned numbers |
+| `config.json` | 665 bytes | the settings: 12 layers, 12 heads, vectors of size 768 |
+| `vocab.json` | 1 MB | the vocabulary: token ↔ ID |
+| `merges.txt` | 0.5 MB | the BPE merge rules |
+
+Inside the big file are named grids of numbers (matrices):
+
+| Name in the file | Shape | What it is |
+|---|---|---|
+| `wte.weight` | 50257 × 768 | embedding table, one row per token |
+| `wpe.weight` | 1024 × 768 | position embeddings (learned) |
+| `h.0.attn.c_attn.weight` | 768 × 2304 | layer 0: `W_Q`, `W_K`, `W_V` side by side (3 × 768) |
+| `h.0.mlp.c_fc.weight` | 768 × 3072 | layer 0: feed-forward network |
+| … | | the same set again for layers 1 to 11 |
+
+The row for `␣reading` (ID 3555) really starts like this: `[-0.048, -0.134, 0.023, 0.072, -0.109, -0.123, …]`. No single number has a readable meaning; the behaviour comes from all of them together.
+
+```mermaid
+flowchart LR
+    subgraph DISK["Model files"]
+        direction TB
+        V["Vocabulary"]
+        W["Parameters"]
+        C["Config"]
+    end
+    DISK --> R["A program loads them<br/>and does the maths"]
+    T["Your text"] --> R --> O["Next token"]
+```
+
+- **It does nothing alone.** Like a music file needs a player, a model needs a program to run it.
+- **It has no stored copy of its training text as documents**, and no list of facts to look up: just numbers. (It can still memorise and repeat some passages.)
+- **Open vs closed:** you can download open models such as GPT-2 or Llama. Closed ones such as Claude run on the company's servers, and you only send text and get text back.
+
 The closest the lecture comes is the small network in [Word2vec](#3-word-representation) ([40:00](https://www.youtube.com/watch?v=114i2Kz-LZA&t=2400s)): one-hot input, matrix multiplications, probabilities out, then weights updated. That is a complete tiny model.
 
 ### 1. How we got here
