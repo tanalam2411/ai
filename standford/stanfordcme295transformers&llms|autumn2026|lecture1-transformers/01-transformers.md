@@ -14,19 +14,23 @@ flowchart LR
 
 ## Watch Guide
 
-Timestamps are approximate (from a third-party summary of the video).
+Click a time to jump to that point in the video.
 
 | Time | Topic | Section |
 |---|---|---|
-| 0:00 | Course intro and logistics | – |
-| 16:00 | From RNNs to the agentic era | [1](#1-how-we-got-here) |
-| 20:00 | Tokenization, special tokens | [2](#2-tokenization) |
-| 37:30 | One-hot, Word2vec | [3](#3-word-representation) |
-| 46:00 | Context, RNNs, vanishing gradients | [4](#4-rnns-and-lstms) |
-| 56:30 | Self-attention, Q / K / V | [5](#5-self-attention) |
-| 1:12:00 | Encoder and decoder | [6](#6-transformer-architecture) |
-| 1:22:00 | Masking, multi-head, other tricks | [7](#7-the-tricks-that-make-it-work) |
-| near the end | End-to-end translation example | [8](#8-end-to-end-example) |
+| [0:00](https://www.youtube.com/watch?v=114i2Kz-LZA&t=0s) | Welcome, logistics, exams | – |
+| [12:42](https://www.youtube.com/watch?v=114i2Kz-LZA&t=762s) | Timeline: 2010s to agents | [1](#1-how-we-got-here) |
+| [16:56](https://www.youtube.com/watch?v=114i2Kz-LZA&t=1016s) | Tokenization (BPE at 27:58, special tokens at 31:40) | [2](#2-tokenization) |
+| [37:27](https://www.youtube.com/watch?v=114i2Kz-LZA&t=2247s) | One-hot, Word2vec | [3](#3-word-representation) |
+| [48:26](https://www.youtube.com/watch?v=114i2Kz-LZA&t=2906s) | RNN, LSTM | [4](#4-rnns-and-lstms) |
+| [55:18](https://www.youtube.com/watch?v=114i2Kz-LZA&t=3318s) | Attention | [4](#4-rnns-and-lstms) |
+| [57:16](https://www.youtube.com/watch?v=114i2Kz-LZA&t=3436s) | Self-attention, then Q / K / V | [5](#5-self-attention) |
+| [1:09:35](https://www.youtube.com/watch?v=114i2Kz-LZA&t=4175s) | Transformer architecture, encoder, decoder | [6](#6-transformer-architecture) |
+| [1:22:16](https://www.youtube.com/watch?v=114i2Kz-LZA&t=4936s) | Computational tricks | [7](#7-the-tricks-that-make-it-work) |
+| [1:27:35](https://www.youtube.com/watch?v=114i2Kz-LZA&t=5255s) | End-to-end example (Shervine) | [8](#8-end-to-end-example) |
+| [1:40:00](https://www.youtube.com/watch?v=114i2Kz-LZA&t=6000s) | Closing Q&A | [9](#9-questions-asked-in-class) |
+
+> 💡 **Exam hint from the lecture:** the attention formula in [section 5](#5-self-attention) *"can be important"*. They call it probably the most important formula for Transformers. This lecture is also one of the hardest for the number of new concepts, so feeling overloaded is normal.
 
 ## Key Concepts
 - **Token** — the unit of text a model reads (word, subword or character).
@@ -50,7 +54,9 @@ timeline
     Now : Claude Code, Cursor, Codex, Antigravity : agentic era
 ```
 
-Common NLP task shapes:
+**Why 2017 was the turning point:** the Transformer is *scalable*. Give it more data, compute and parameters, and it improves far more than earlier models did.
+
+Common NLP task shapes (in the 2010s, usually one separate model per task):
 
 | Shape | Output | Example |
 |---|---|---|
@@ -68,15 +74,31 @@ Running example: *"A cute teddy bear is reading."*
 | **Subword** | `ted` `##dy` `read` `##ing` | reuses roots, learned from data | extra work, depends on the training corpus |
 | **Character** | `t` `e` `d` `d` `y` | handles typos and casing, small vocabulary | long sequences so slow, units carry little meaning |
 
-**The trade-off:** smaller units give a smaller vocabulary but longer sequences. Subword is the middle ground, and it is what most LLMs use (e.g. BPE).
+**The trade-off:** smaller units give a smaller vocabulary but longer sequences. Subword is the middle ground and by far the most popular today.
+
+**Why roots matter:** with word-level tokens, `bear` and `bears` are unrelated entries, and nothing guarantees they get similar vectors. With subwords they can share the token `bear`.
+
+**BPE (byte pair encoding)**, the most common subword method:
+
+```mermaid
+flowchart LR
+    A["Start: single letters"] --> B["Find the most frequent pair<br/>e.g. a + n"]
+    B --> C["Add merged token 'an'<br/>to the vocabulary"]
+    C --> D{"Target vocabulary<br/>size reached?"}
+    D -- "no" --> B
+    D -- "yes" --> E["Final vocabulary"]
+```
+
+- Modern LLM vocabularies are on the order of **hundreds of thousands** of tokens, covering many languages.
+- Train the tokenizer on text like your real use case (e.g. all the languages you need). Otherwise sequences get longer and the model slower.
 
 **Special tokens** (names vary by model):
 
 | Token | Meaning |
 |---|---|
 | `[UNK]` | unknown, not in the vocabulary |
-| `[BOS]` / `[EOS]` | beginning / end of sequence |
-| `[PAD]` | filler so sequences in a batch have equal length |
+| `[BOS]` / `[EOS]` | beginning / end of sequence: `[BOS]` tells the model to start generating, `[EOS]` is how it says it has finished |
+| `[PAD]` | filler so sequences in a batch have equal length (hardware likes equal shapes) |
 
 ```text
 [BOS] What a cute teddy bear ! [EOS] [PAD] [PAD] [PAD]
@@ -84,7 +106,7 @@ Running example: *"A cute teddy bear is reading."*
 
 ### 3. Word representation
 
-**One-hot:** a vector of size V with a single 1. Any two different words are orthogonal, so their similarity is always 0: "cat" is no closer to "dog" than to "car".
+**One-hot:** a vector of size V with a single 1. Any two different words are orthogonal, so their similarity is always 0. We want `teddy bear` to be close to `soft` and unrelated to `book`.
 
 **Word2vec (2013):** train a small network on a *proxy task*, then keep its hidden layer as the embeddings. We don't care about the predictions themselves.
 
@@ -94,6 +116,10 @@ flowchart LR
     H --> O["Output: probabilities<br/>size V<br/>0.2, 0.4, 0.1, ..."]
     O -. "compare with the true word, update weights" .-> H
 ```
+
+In the lecture's example, the input is `A` and the correct next word is `cute`. The loss (cross-entropy) pushes the 0.4 for `cute` towards 1, and this repeats over the whole corpus. `d` is a size you choose, usually much smaller than `V`.
+
+**The surprising result:** the hidden vectors end up meaningful. *Paris is to France what Berlin is to Germany.*
 
 Two proxy tasks:
 
@@ -112,8 +138,8 @@ flowchart LR
 ```
 
 **What is still missing**
-- **Context:** "bank" gets one vector, whether it's a river bank or a money bank.
-- **Order:** "dog chased cat" and "cat chased dog" look the same if you average the vectors.
+- **Context:** "bank" gets one vector, whether it's a river bank or a money bank. Likewise a sincere "cute" and a sarcastic "oh, how cute".
+- **Order:** "the child is hugging the teddy bear" and "the teddy bear is hugging the child" use exactly the same embeddings.
 
 ### 4. RNNs and LSTMs
 
@@ -132,7 +158,9 @@ flowchart LR
     R4 --> y4["reading"]
 ```
 
-**Two problems**
+**Long-range dependency:** everything read so far is squeezed into one vector that keeps being modified. In *"My teddy bear is so cute. … **It** is 3 ft tall"*, the further back `teddy bear` is, the harder it is to recover what `it` means.
+
+**Two problems underneath**
 1. **Vanishing gradients:** the training signal is multiplied at every step back in time. With factors below 1 it fades: `0.9^50 ≈ 0.005`. Early words barely influence learning.
 2. **Slow:** step 4 has to wait for step 3, so a sequence can't be processed in parallel.
 
@@ -143,7 +171,7 @@ flowchart LR
 | Word2vec | simple, intuitive embeddings | no order, not context-aware |
 | RNN / LSTM | order matters, best results at the time | vanishing gradients, slow |
 
-**Attention (2014)** began as an add-on for translation. Older seq2seq models squeezed the whole sentence into one vector and forgot parts of it. Attention lets the decoder look straight back at the relevant input words:
+**Attention (2014)** began as an add-on for translation. Older seq2seq models squeezed the whole sentence into one vector and forgot parts of it. Attention adds **direct connections** to earlier tokens and lets the model learn which ones matter. To write the French word after *mignon*, it looks mostly at `reading`:
 
 ```mermaid
 flowchart BT
@@ -158,7 +186,11 @@ flowchart BT
 
 The Transformer's step: drop the recurrence and let tokens attend to each other directly.
 
-**Analogy:** a library search. Your *query* is compared with each book's *key* (its label), and you take away a blend of the *values* (contents), mostly from the best matches.
+The lecturer calls it *"attention, but on steroids"*: a token's vector becomes a function of **all** the tokens in the sequence, not of one running hidden state.
+
+**Lecture example:** the query of `teddy bear` asks "what best describes me?". The key of `cute` matches well, so the new `teddy bear` vector takes a lot from the value of `cute`.
+
+**Analogy (mine):** a library search. Your *query* is compared with each book's *key* (its label), and you take away a blend of the *values* (contents), mostly from the best matches.
 
 ```mermaid
 flowchart TB
@@ -171,6 +203,12 @@ flowchart TB
     W --> N["New context-aware vector for 'teddy bear'"]
 ```
 
+For one token, it is a weighted sum (before scaling and softmax):
+
+$$
+\text{new}_i = \sum_j (q_i \cdot k_j)\, v_j
+$$
+
 All tokens at once, as matrices:
 
 $$
@@ -181,8 +219,21 @@ $$
 |---|---|
 | `Q`, `K`, `V` | the input multiplied by learned matrices `W_Q`, `W_K`, `W_V` |
 | `QKᵀ` | every query against every key: an n × n score table |
-| `√d_k` | stops large scores from pushing softmax into a region with tiny gradients |
+| `√d_k` | the variance of a dot product grows with `d_k`; dividing by its standard deviation keeps scores on a steady scale, so softmax gradients don't become tiny |
 | softmax | turns each row into weights that sum to 1 |
+
+**Follow the shapes** (n = number of tokens):
+
+| Matrix | Shape |
+|---|---|
+| Input | n × d_model |
+| `W_Q`, `W_K` | d_model × d_k (query and key sizes must match for the dot product) |
+| `W_V` | d_model × d_v |
+| `QKᵀ` | n × n: row = one query, column = one key |
+| One head's output | n × d_v |
+| After concatenating h heads and `W_O` | n × d_model, same as the input |
+
+Because the shape comes out unchanged, layers can be stacked N times.
 
 **Tiny worked example**, one query and three keys, `d_k = 4`:
 
@@ -223,9 +274,16 @@ flowchart BT
 | Decoder masked self-attention | output so far | output so far | past tokens and itself |
 | Cross-attention | decoder | **encoder** | the whole input |
 
-**Positional encoding:** attention by itself ignores order, so position information is added to each embedding. It can be learned or hardcoded. With the hardcoded sine/cosine version, nearby positions get similar vectors.
+**Positional encoding:** attention by itself ignores order, so position information is added to each embedding.
 
-**Feed-forward network:** processes each token separately after attention has mixed them. Attention = tokens *talk*; feed-forward = each token *thinks*.
+| Option | Pro | Con |
+|---|---|---|
+| **Learned** | natural, simple | can't handle positions beyond those seen in training (trained to 500, given 1000: out of luck) |
+| **Sine / cosine** | works for any position; nearby positions get similar vectors | fixed by design |
+
+**Clock intuition:** the hour, minute and second hands turn at different speeds, and together they pin down an exact time. Sines and cosines of different frequencies pin down a position in the same way.
+
+**Feed-forward network:** processes each token separately after attention has mixed them. It expands to a larger size (`d_FF`), applies a non-linear activation, then shrinks back, which lets it learn complex patterns. Most of the model's **parameters** live here. Attention = tokens *talk*; feed-forward = each token *thinks*.
 
 **Parameters to recognise** (values from the original paper):
 
@@ -244,9 +302,9 @@ flowchart BT
 |---|---|---|
 | **Multi-head attention** | run several attentions in parallel, concatenate, project with `W_O` | each head can learn a different relation, like filters in a CNN |
 | **Masking** | hide future tokens | training can process all positions at once without cheating |
-| **Residual connection** | output = input + layer(input) | gradients flow through deep stacks |
+| **Residual connection** | output = input + layer(input) | each layer *adjusts* its input instead of replacing it; gradients flow through deep stacks |
 | **Layer norm** | keep activations on a consistent scale | faster, more stable training |
-| **Dropout** | randomly switch off units in training | better generalization |
+| **Dropout** | randomly switch off units in training | no over-reliance on a few features, so better generalization |
 | **Label smoothing** | soften the "100% correct" target | less overconfidence, better accuracy and BLEU |
 
 **Multi-head attention**
@@ -271,7 +329,7 @@ flowchart LR
 | **ours** | ✅ | ✅ | ✅ | ❌ |
 | **mignon** | ✅ | ✅ | ✅ | ✅ |
 
-**Label smoothing**, where $u(k)$ is a uniform distribution over the words:
+**Label smoothing:** *"What a nice ___"* can end in day, class or evening, so demanding 100% "day" is too strict. Here $u(k)$ is a uniform distribution over the vocabulary:
 
 $$
 q'(k|x) = (1-\epsilon)\,\delta_{k,y} + \epsilon\,u(k)
@@ -309,6 +367,18 @@ sequenceDiagram
     Note over D,S: repeat until [EOS]
 ```
 
+The next word here is simply the most probable one; smarter ways of picking come in later lectures. `[BOS]` is only ever an *input* to the decoder, while `[EOS]` is an *output* that says stop.
+
+### 9. Questions asked in class
+
+| Question | Answer |
+|---|---|
+| What really makes it work? | Attention and the feed-forward network. Most of the rest are tricks to learn better, plus data quality. |
+| If every token sees every token, how is order known? | It isn't, until position information is added. |
+| How does masking relate to softmax? | Future scores are set to −∞, and softmax turns −∞ into 0. |
+| Is softmax doing the same job everywhere? | No. Inside attention it spreads weight over *tokens in the sequence*. At the end it gives probabilities over the *vocabulary*. |
+| Does a multilingual tokenizer get worse at each language? | Hard to say. Sequences may get longer for one language, but shared items (e.g. acronyms) can help. |
+
 ## Check Yourself
 
 <details><summary>Why is one-hot encoding not enough?</summary>
@@ -320,7 +390,7 @@ Long-range dependencies (any two tokens connect directly) and slow sequential co
 </details>
 
 <details><summary>Why divide by √d_k?</summary>
-Dot products grow with dimension. Large scores make softmax almost one-hot, where gradients are tiny.
+The variance of dot products grows with dimension. Large scores make softmax almost one-hot, where gradients are tiny.
 </details>
 
 <details><summary>In cross-attention, where do Q, K and V come from?</summary>
