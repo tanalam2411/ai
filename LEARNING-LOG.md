@@ -13,7 +13,8 @@ Dated session entries, newest first.
 **Learned:**
 - Started the Stanford CME295 video course: [Lecture 1 — Transformers](standford/stanfordcme295transformers&llms%7Cautumn2026%7Clecture1-transformers/01-transformers.md) — tokenization → Word2vec → RNN/LSTM → self-attention → the full encoder-decoder Transformer, with diagrams and a worked translation example. Checked against the video transcript: added BPE steps, matrix shapes, the clock intuition for positions, and the in-class Q&A.
 
-**Confused by:** —
+**Confused by:**
+- "it also mentioned Model dont understand text. But didnt explained or introduced what is Model?" → answered in the note's background section.
 
 **Next:** Finish watching Lecture 1 and add my own questions; then Lecture 2.
 

@@ -34,6 +34,7 @@ Click a time to jump to that point in the video.
 
 ## Key Concepts
 - **AI literacy** — knowing how AI tools work, and what they are good and bad at, whatever your job.
+- **Model** — a mathematical function with learned numbers (parameters) that turns input numbers into output numbers.
 - **Token** — the unit of text a model reads (word, subword or character).
 - **Embedding** — a learned vector that represents a token.
 - **Hidden state** — an RNN's running summary of what it has read so far.
@@ -57,6 +58,32 @@ It is a reason to take the course, not a technical part of the Transformer. But 
 | Next-token prediction | why an answer can sound confident and still be wrong |
 | Attention's n × n table | why very long inputs cost more and run slower |
 | Softmax probabilities | why the same prompt can give different answers |
+
+### Background: what is a "model"?
+
+> My question: *"it also mentioned Model dont understand text. But didnt explained or introduced what is Model?"*
+
+The lecture never defines it; it assumes basic machine learning. This explanation is added background.
+
+A **model** is a mathematical function: numbers go in, calculations happen, numbers come out. The calculations use **parameters** (also called weights), which are learned from examples instead of being written by a programmer.
+
+```mermaid
+flowchart LR
+    T["Text"] --> K["Tokens as numbers"] --> M["MODEL<br/>multiply and add using<br/>learned parameters"] --> P["Probabilities"] --> N["Next token"]
+    P -. "training only: compare with the right answer, adjust parameters" .-> M
+```
+
+- **Training:** guess, measure the error (the *loss*), adjust the parameters, repeat many times.
+- **Inference:** the parameters stay fixed and the model is just used.
+- **Why it "doesn't understand text":** it can only do maths, and you can't multiply the word "cute". So text becomes tokens, then vectors.
+
+| Word | Meaning | Example |
+|---|---|---|
+| Architecture | the design of the calculations | Transformer, RNN |
+| Model | an architecture plus its learned parameters | GPT, Claude, Llama |
+| App | a product built around a model | ChatGPT, Claude Code |
+
+The closest the lecture comes is the small network in [Word2vec](#3-word-representation) ([40:00](https://www.youtube.com/watch?v=114i2Kz-LZA&t=2400s)): one-hot input, matrix multiplications, probabilities out, then weights updated. That is a complete tiny model.
 
 ### 1. How we got here
 
@@ -422,6 +449,7 @@ An RNN reads in order. Attention sees all tokens at once with no built-in notion
 - [VIP Cheatsheet](https://github.com/afshinea/stanford-cme-295-transformers-large-language-models) — the course's own summary
 
 ## Related
+- [Parameters, Hyperparameters & Sampling](../../chapter-01/llms/04-parameters.md) — the learned numbers inside a model
 - [Tokenization — Best Practices](../../chapter-01/llms/01-tokenization.md)
 - [Embeddings — The Basics](../../chapter-01/llms/02-embeddings.md)
 - [Transformers — The Basics](../../chapter-01/llms/03-transformers.md)
