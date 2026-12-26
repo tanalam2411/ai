@@ -36,6 +36,7 @@ Click a time to jump to that point in the video.
 - **AI literacy** — knowing how AI tools work, and what they are good and bad at, whatever your job.
 - **Model** — a mathematical function with learned numbers (parameters) that turns input numbers into output numbers.
 - **Token** — the unit of text a model reads (word, subword or character).
+- **Parameter (weight)** — one adjustable number inside a model, set by training.
 - **Vocabulary** — the fixed list of all tokens a model knows, each with an ID number.
 - **Embedding** — a learned vector that represents a token.
 - **Hidden state** — an RNN's running summary of what it has read so far.
@@ -124,6 +125,41 @@ flowchart LR
 - **It does nothing alone.** Like a music file needs a player, a model needs a program to run it.
 - **It has no stored copy of its training text as documents**, and no list of facts to look up: just numbers. (It can still memorise and repeat some passages.)
 - **Open vs closed:** you can download open models such as GPT-2 or Llama. Closed ones such as Claude run on the company's servers, and you only send text and get text back.
+
+**Parameters in simple words**
+
+A parameter is **one adjustable number inside the model**. Think of a sound mixer with millions of knobs: training turns each knob a little at a time until the output sounds right, then the knobs are locked.
+
+The smallest possible model has one parameter, `w`:
+
+```text
+output = w × input          goal: input 3 should give 12
+
+w = 2    →  3 × 2 = 6       too low, turn w up
+w = 3    →  3 × 3 = 9       closer, turn w up
+w = 4    →  3 × 4 = 12      correct, keep w = 4
+```
+
+Nobody typed in the 4: it was *learned* from the example. An LLM does the same with millions or billions of parameters at once.
+
+```mermaid
+flowchart LR
+    A["Start with<br/>random numbers"] --> B["Predict"] --> C["Measure error"] --> D["Nudge every<br/>parameter slightly"] --> B
+    C -- "good enough" --> E["Freeze: ready to use"]
+```
+
+| Not the same thing | Who sets it | Example |
+|---|---|---|
+| **Parameter** | training | a number in the embedding table, `W_Q` or the feed-forward network |
+| **Hyperparameter** | people, before training | 12 layers, vector size 768 |
+| **Input** | you, on every use | your prompt |
+
+- **Where they are in GPT-2 small (124 million):** about 46% feed-forward, 31% embedding table, 23% attention.
+- **"7B model"** means 7 billion parameters. At 2 bytes each, that is about 14 GB.
+- **More parameters** means more capacity to learn, but also more memory, cost and time. Good data matters too, so bigger is not always better.
+- **Chatting doesn't change them.** Your prompt only changes the input; the parameters stay frozen.
+
+More detail: [Parameters, Hyperparameters & Sampling](../../chapter-01/llms/04-parameters.md).
 
 The closest the lecture comes is the small network in [Word2vec](#3-word-representation) ([40:00](https://www.youtube.com/watch?v=114i2Kz-LZA&t=2400s)): one-hot input, matrix multiplications, probabilities out, then weights updated. That is a complete tiny model.
 
