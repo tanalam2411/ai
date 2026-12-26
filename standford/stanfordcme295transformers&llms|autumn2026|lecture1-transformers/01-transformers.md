@@ -147,6 +147,26 @@ flowchart LR
 
 ### 3. Word representation
 
+**How a token becomes a vector:** the model keeps a **lookup table** (the embedding matrix) with one row of numbers per token in the vocabulary. The token's ID picks the row ([1:29:00](https://www.youtube.com/watch?v=114i2Kz-LZA&t=5340s)).
+
+```mermaid
+flowchart LR
+    A["Token<br/>cute"] --> B["ID in vocabulary<br/>1"] --> C["Row 1 of the<br/>embedding table"] --> D["Vector<br/>0.8, 0.4"]
+```
+
+| ID | Token | Vector (d = 2, toy numbers) |
+|---|---|---|
+| 0 | A | `[0.2, 0.9]` |
+| **1** | **cute** | **`[0.8, 0.4]`** |
+| 2 | teddy bear | `[0.7, 0.5]` |
+
+- **Table size:** V × d, one row per token. Real models use hundreds or thousands of numbers per row (512 in the original Transformer).
+- **Where the numbers come from:** they start random and are adjusted during training, like any other parameter.
+- **Link to one-hot:** multiplying a one-hot vector by this table gives exactly that row, so a lookup is a shortcut for the same maths.
+- **Not context-aware yet:** the same token always gets the same row. Self-attention adds the context later.
+
+The rest of this section is how we got to learned vectors.
+
 **One-hot:** a vector of size V with a single 1. Any two different words are orthogonal, so their similarity is always 0. We want `teddy bear` to be close to `soft` and unrelated to `book`.
 
 **Word2vec (2013):** train a small network on a *proxy task*, then keep its hidden layer as the embeddings. We don't care about the predictions themselves.
