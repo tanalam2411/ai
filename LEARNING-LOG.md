@@ -9,6 +9,14 @@ Dated session entries, newest first.
 **Next:** …
 -->
 
+## 2026-12-26
+**Learned:**
+- Started the Stanford CME295 video course: [Lecture 1 — Transformers](standford/stanfordcme295transformers&llms%7Cautumn2026%7Clecture1-transformers/01-transformers.md) — tokenization → Word2vec → RNN/LSTM → self-attention → the full encoder-decoder Transformer, with diagrams and a worked translation example.
+
+**Confused by:** —
+
+**Next:** Finish watching Lecture 1 and add my own questions; then Lecture 2.
+
 ## 2026-11-12
 **Learned:**
 - [Decoding](chapter-01/llms/06-decoding.md) — the algorithm around the model that turns per-token probabilities into text. Deterministic (greedy, beam search, contrastive search) vs stochastic (temperature, top-k, top-p, min-p, typical); repetition penalties, logit bias, stop sequences; constrained decoding for guaranteed-valid JSON/tool calls; best-of-N & self-consistency; speculative decoding for speed.

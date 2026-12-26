@@ -37,6 +37,11 @@ _Read in order:_
 _Read in order:_
 1. [In-Context Learning](chapter-01/prompting/01-in-context-learning.md) — learning from prompt examples, zero/few-shot, ICL vs fine-tuning
 
+## 🎓 Stanford CME295 — Transformers & LLMs (Autumn 2026)
+
+_Video course, notes per lecture ([syllabus](https://cme295.stanford.edu/syllabus/)):_
+1. [Lecture 1 — Transformers](standford/stanfordcme295transformers&llms%7Cautumn2026%7Clecture1-transformers/01-transformers.md) — tokenization, Word2vec, RNN/LSTM, self-attention, encoder-decoder, end-to-end example, with diagrams
+
 <!-- Index format (chapters, then topics and notes in learning order):
 ## [Chapter N](chapter-NN/)
 ### [Topic](chapter-NN/topic/)
