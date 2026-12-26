@@ -35,6 +35,7 @@ Click a time to jump to that point in the video.
 ## Key Concepts
 - **AI literacy** — knowing how AI tools work, and what they are good and bad at, whatever your job.
 - **Model** — a mathematical function with learned numbers (parameters) that turns input numbers into output numbers.
+- **Inference** — using a trained model to get answers. "At inference time" means "while it is being used".
 - **Token** — the unit of text a model reads (word, subword or character).
 - **Parameter (weight)** — one adjustable number inside a model, set by training.
 - **Vocabulary** — the fixed list of all tokens a model knows, each with an ID number.
@@ -85,6 +86,26 @@ flowchart LR
 | Architecture | the design of the calculations | Transformer, RNN |
 | Model | an architecture plus its learned parameters | GPT, Claude, Llama |
 | App | a product built around a model | ChatGPT, Claude Code |
+
+**Training time vs inference time**
+
+Here "time" means a **phase** in the model's life, not a number of seconds. Like a student: training is studying, inference is sitting the exam.
+
+```mermaid
+flowchart LR
+    A["TRAINING TIME<br/>reads huge amounts of text<br/>parameters change"] --> B["Parameters frozen"] --> C["INFERENCE TIME<br/>you send a prompt<br/>parameters only used"]
+```
+
+| | Training time | Inference time |
+|---|---|---|
+| Who does it | the people building the model | everyone who uses it |
+| How often | once, plus occasional updates | on every prompt |
+| Correct answer known? | yes, so errors can be measured | no, the model has to predict |
+| Parameters | change | stay fixed |
+
+**Why the lecturer mentions it** ([22:00](https://www.youtube.com/watch?v=114i2Kz-LZA&t=1320s)): with word-level tokens, a word never seen at training time has no learned vector. If it then shows up at inference time, the model can't represent it. That is the *out-of-vocabulary* problem. Example: trained on `teddy`, then a user types `tedi`, which becomes `[UNK]`.
+
+More detail: [Inference — The Basics](../../chapter-01/llms/05-inference.md).
 
 **What does a model physically look like?**
 
@@ -617,6 +638,7 @@ An RNN reads in order. Attention sees all tokens at once with no built-in notion
 - [VIP Cheatsheet](https://github.com/afshinea/stanford-cme-295-transformers-large-language-models) — the course's own summary
 
 ## Related
+- [Inference — The Basics](../../chapter-01/llms/05-inference.md) — what happens when a trained model is used
 - [Parameters, Hyperparameters & Sampling](../../chapter-01/llms/04-parameters.md) — the learned numbers inside a model
 - [Tokenization — Best Practices](../../chapter-01/llms/01-tokenization.md)
 - [Embeddings — The Basics](../../chapter-01/llms/02-embeddings.md)
