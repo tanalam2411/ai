@@ -36,6 +36,7 @@ Click a time to jump to that point in the video.
 - **AI literacy** — knowing how AI tools work, and what they are good and bad at, whatever your job.
 - **Model** — a mathematical function with learned numbers (parameters) that turns input numbers into output numbers.
 - **Token** — the unit of text a model reads (word, subword or character).
+- **Vocabulary** — the fixed list of all tokens a model knows, each with an ID number.
 - **Embedding** — a learned vector that represents a token.
 - **Hidden state** — an RNN's running summary of what it has read so far.
 - **Self-attention** — each token builds its new vector as a weighted average over all tokens.
@@ -132,6 +133,45 @@ flowchart LR
 
 - Modern LLM vocabularies are on the order of **hundreds of thousands** of tokens, covering many languages.
 - Train the tokenizer on text like your real use case (e.g. all the languages you need). Otherwise sequences get longer and the model slower.
+
+**What does a vocabulary look like?**
+
+> My question: *"how does a vocabulary looks like - is it a dataset or table or what"*
+
+It is a **fixed two-column list: token ↔ ID**, usually saved as a small file next to the model. Real entries from GPT-2's vocabulary (50,257 tokens):
+
+| ID | Token |
+|---|---|
+| 0 | `!` |
+| 32 | `A` |
+| 262 | `␣the` |
+| 3555 | `␣reading` |
+| 50256 | `<\|endoftext\|>` (special token) |
+
+(`␣` is a space: here it is part of the token.) There are no meanings or definitions in it, unlike a dictionary.
+
+Three things that are easy to confuse:
+
+| Thing | What it is | Used for |
+|---|---|---|
+| **Dataset (corpus)** | huge amount of raw text | building the vocabulary and training the model |
+| **Vocabulary** | list of token ↔ ID | turning text into IDs, and IDs back into text |
+| **Embedding table** | one vector per ID | turning IDs into vectors ([section 3](#3-word-representation)) |
+
+```mermaid
+flowchart LR
+    DS["Dataset<br/>raw text"] -- "BPE, done once" --> VO["Vocabulary<br/>token and ID"]
+    TX["Your text"] --> VO -- "IDs" --> EM["Embedding table<br/>ID and vector"] --> VE["Vectors"]
+```
+
+The same sentence, *"A cute teddy bear is reading."*, in two real vocabularies:
+
+| Vocabulary | Size | Tokens for "teddy" | Sentence length |
+|---|---|---|---|
+| GPT-2 | 50,257 | `␣t` + `eddy` | 8 tokens |
+| `o200k_base` (newer OpenAI) | 200,019 | `␣teddy` | 7 tokens |
+
+This is the lecture's trade-off in action: here the bigger vocabulary gives the shorter sequence.
 
 **Special tokens** (names vary by model):
 
