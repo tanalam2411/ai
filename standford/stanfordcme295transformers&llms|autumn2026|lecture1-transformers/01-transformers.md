@@ -1,6 +1,6 @@
 # CME295 Lecture 1 — Transformers
 
-> **Date:** 2026-12-26 · **Updated:** 2026-12-27 · **Source:** Stanford CME295 (Afshine & Shervine Amidi), Autumn 2026, Lecture 1 — [video](https://www.youtube.com/watch?v=114i2Kz-LZA) · [slides](https://cme295.stanford.edu/slides/fall26-cme295-lecture1.pdf)
+> **Date:** 2026-12-26 · **Updated:** 2026-12-28 · **Source:** Stanford CME295 (Afshine & Shervine Amidi), Autumn 2026, Lecture 1 — [video](https://www.youtube.com/watch?v=114i2Kz-LZA) · [slides](https://cme295.stanford.edu/slides/fall26-cme295-lecture1.pdf)
 
 **The lecture in one line:** computers need text as numbers, and each method here fixes a weakness of the one before it, ending at the Transformer.
 
@@ -243,7 +243,13 @@ Common NLP task shapes (in the 2010s, usually one separate model per task):
 
 ### 2. Tokenization
 
-Running example: *"A cute teddy bear is reading."*
+Running example: *"A cute teddy bear is reading."*, split three ways (`##` marks a piece that continues a word, `_` is a space):
+
+```text
+Word        A | cute | teddy | bear | is | reading | .                     7 tokens
+Subword     A | cute | ted | ##dy | bear | is | read | ##ing | .           9 tokens
+Character   A|_|c|u|t|e|_|t|e|d|d|y|_|b|e|a|r|_|i|s|_|r|e|a|d|i|n|g|.     29 tokens
+```
 
 | Level | Split | 🙂 | 😢 |
 |---|---|---|---|
@@ -268,6 +274,26 @@ flowchart LR
 
 - Modern LLM vocabularies are on the order of **hundreds of thousands** of tokens, covering many languages.
 - Train the tokenizer on text like your real use case (e.g. all the languages you need). Otherwise sequences get longer and the model slower.
+
+**BPE worked example.** Tiny corpus: `hug` ×10, `pug` ×5, `hugs` ×5.
+
+| Step | Most frequent pair | New token | Words now look like |
+|---|---|---|---|
+| Start | – | – | `h u g` · `p u g` · `h u g s` |
+| 1 | `u` + `g` (20 times) | `ug` | `h ug` · `p ug` · `h ug s` |
+| 2 | `h` + `ug` (15 times) | `hug` | `hug` · `p ug` · `hug s` |
+
+Now `hug` is one token, and `hugs` reuses it as `hug` + `s`: that is "leveraging the root".
+
+**Subword methods you will hear about** (the lecture covers only BPE):
+
+| Method | Idea | Used by |
+|---|---|---|
+| **BPE** | keep merging the most *frequent* pair | GPT models, Llama 3 |
+| **WordPiece** | merge the pair that best improves the *likelihood* of the text | BERT (the `##` style) |
+| **Unigram** | start with too many tokens, *remove* the least useful | T5 |
+
+**Byte-level** is a variation: start from the 256 possible bytes instead of letters. Any text, including emoji and every script, can then be represented, so there is no `[UNK]`. GPT-2 uses byte-level BPE.
 
 **What does a vocabulary look like?**
 

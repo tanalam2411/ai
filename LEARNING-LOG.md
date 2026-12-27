@@ -9,6 +9,14 @@ Dated session entries, newest first.
 **Next:** …
 -->
 
+## 2026-12-28
+**Learned:**
+- [CME295 Lecture 1](standford/stanfordcme295transformers&llms%7Cautumn2026%7Clecture1-transformers/01-transformers.md) — the different ways of tokenizing text: word, subword, character; a worked BPE example; WordPiece, Unigram and byte-level.
+
+**Confused by:** —
+
+**Next:** Continue Lecture 1 with word representation (one-hot, Word2vec).
+
 ## 2026-12-27
 **Learned:**
 - [CME295 Lecture 1](standford/stanfordcme295transformers&llms%7Cautumn2026%7Clecture1-transformers/01-transformers.md) — corpus and training corpus: the text a tokenizer and a model learn from, and how it shapes what the model is good at.
