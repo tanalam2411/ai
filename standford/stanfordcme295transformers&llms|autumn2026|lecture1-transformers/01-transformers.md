@@ -1,6 +1,6 @@
 # CME295 Lecture 1 — Transformers
 
-> **Date:** 2026-12-26 · **Updated:** 2026-12-26 · **Source:** Stanford CME295 (Afshine & Shervine Amidi), Autumn 2026, Lecture 1 — [video](https://www.youtube.com/watch?v=114i2Kz-LZA) · [slides](https://cme295.stanford.edu/slides/fall26-cme295-lecture1.pdf)
+> **Date:** 2026-12-26 · **Updated:** 2026-12-27 · **Source:** Stanford CME295 (Afshine & Shervine Amidi), Autumn 2026, Lecture 1 — [video](https://www.youtube.com/watch?v=114i2Kz-LZA) · [slides](https://cme295.stanford.edu/slides/fall26-cme295-lecture1.pdf)
 
 **The lecture in one line:** computers need text as numbers, and each method here fixes a weakness of the one before it, ending at the Transformer.
 
@@ -35,6 +35,7 @@ Click a time to jump to that point in the video.
 ## Key Concepts
 - **AI literacy** — knowing how AI tools work, and what they are good and bad at, whatever your job.
 - **Model** — a mathematical function with learned numbers (parameters) that turns input numbers into output numbers.
+- **Corpus** — a large collection of text. A **training corpus** is the one a model or tokenizer learns from.
 - **Inference** — using a trained model to get answers. "At inference time" means "while it is being used".
 - **Token** — the unit of text a model reads (word, subword or character).
 - **Parameter (weight)** — one adjustable number inside a model, set by training.
@@ -107,6 +108,40 @@ flowchart LR
 **Why the lecturer mentions it** ([22:00](https://www.youtube.com/watch?v=114i2Kz-LZA&t=1320s)): with word-level tokens, a word never seen at training time has no learned vector. If it then shows up at inference time, the model can't represent it. That is the *out-of-vocabulary* problem. Example: trained on `teddy`, then a user types `tedi`, which becomes `[UNK]`.
 
 More detail: [Inference — The Basics](../../chapter-01/llms/05-inference.md).
+
+**Corpus and training corpus**
+
+A **corpus** (plural *corpora*) is a large collection of text, such as all of Wikipedia. The word comes from Latin for "body": a body of text. A **training corpus** is the collection something actually learns from. If the model is a student, the corpus is everything it has read.
+
+| Example | Training corpus |
+|---|---|
+| Original Transformer (English to German) | about 4.5 million sentence pairs |
+| GPT-2 | about 8 million web pages (40 GB of text) |
+| Llama 3 | about 15 trillion tokens |
+
+Typical sources: web pages, books, Wikipedia, code, papers, forums.
+
+**It is used twice**, and the two corpora can be different:
+
+```mermaid
+flowchart LR
+    C["Training corpus"] --> T["1. Train the tokenizer<br/>count frequent pairs"] --> V["Vocabulary"]
+    C --> M["2. Train the model<br/>predict the next token"] --> P["Parameters"]
+    V --> M
+```
+
+**The corpus shapes the model**
+
+| If the corpus... | Then the model... |
+|---|---|
+| has little Hindi | splits Hindi into many tokens and is weaker at it |
+| has lots of code | is better at code |
+| ends at a certain date | doesn't know later events (*knowledge cutoff*) |
+| contains errors or bias | can repeat them |
+
+That is why corpora are cleaned first: duplicates, spam and low-quality pages are removed.
+
+**Corpus vs dataset:** *dataset* is any collection of data (images, tables, text). *Corpus* means a collection of language. For text, people use both words.
 
 **What does a model physically look like?**
 

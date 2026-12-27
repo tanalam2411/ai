@@ -9,6 +9,15 @@ Dated session entries, newest first.
 **Next:** …
 -->
 
+## 2026-12-27
+**Learned:**
+- [CME295 Lecture 1](standford/stanfordcme295transformers&llms%7Cautumn2026%7Clecture1-transformers/01-transformers.md) — corpus and training corpus: the text a tokenizer and a model learn from, and how it shapes what the model is good at.
+
+**Confused by:**
+- "training corpus and corpus in general but in context of AI" → see the background section.
+
+**Next:** Continue Lecture 1 from tokenization into word representation.
+
 ## 2026-12-26
 **Learned:**
 - Started the Stanford CME295 video course: [Lecture 1 — Transformers](standford/stanfordcme295transformers&llms%7Cautumn2026%7Clecture1-transformers/01-transformers.md) — tokenization → Word2vec → RNN/LSTM → self-attention → the full encoder-decoder Transformer, with diagrams and a worked translation example. Checked against the video transcript: added BPE steps, matrix shapes, the clock intuition for positions, and the in-class Q&A.
