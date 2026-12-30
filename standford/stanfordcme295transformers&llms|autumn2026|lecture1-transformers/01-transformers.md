@@ -1,6 +1,6 @@
 # CME295 Lecture 1 — Transformers
 
-> **Date:** 2026-12-26 · **Updated:** 2026-12-28 · **Source:** Stanford CME295 (Afshine & Shervine Amidi), Autumn 2026, Lecture 1 — [video](https://www.youtube.com/watch?v=114i2Kz-LZA) · [slides](https://cme295.stanford.edu/slides/fall26-cme295-lecture1.pdf)
+> **Date:** 2026-12-26 · **Updated:** 2026-12-30 · **Source:** Stanford CME295 (Afshine & Shervine Amidi), Autumn 2026, Lecture 1 — [video](https://www.youtube.com/watch?v=114i2Kz-LZA) · [slides](https://cme295.stanford.edu/slides/fall26-cme295-lecture1.pdf)
 
 **The lecture in one line:** computers need text as numbers, and each method here fixes a weakness of the one before it, ending at the Transformer.
 
@@ -261,7 +261,25 @@ Character   A|_|c|u|t|e|_|t|e|d|d|y|_|b|e|a|r|_|i|s|_|r|e|a|d|i|n|g|.     29 tok
 
 **Why roots matter:** with word-level tokens, `bear` and `bears` are unrelated entries, and nothing guarantees they get similar vectors. With subwords they can share the token `bear`.
 
-**BPE (byte pair encoding)**, the most common subword method:
+**BPE (byte pair encoding) in simple terms**
+
+BPE is a type of **subword tokenizer**. It *learns* which tokens should be in the vocabulary: start from an initial set of tokens, find the pair that appears together most often in the training data, and give that pair its own token. ([28:00](https://www.youtube.com/watch?v=114i2Kz-LZA&t=1680s))
+
+1. **Start:** the initial vocabulary is all the letters: `a b c … z` (26 tokens).
+2. **Count pairs** in the training data: *"**an** idea, **an** amazing course"*. Inside the words, `a` + `n` appears 2 times and every other pair only once.
+3. **Merge:** add `an` as a new token. The vocabulary is now `a b c … z an` (27 tokens).
+4. **Repeat** until the vocabulary reaches the size you chose. That is the **final vocabulary**.
+
+```text
+before   a n   i d e a ,   a n   a m a z i n g   c o u r s e
+after    an    i d e a ,   an    a m a z i n g   c o u r s e
+```
+
+- `a` and `n` stay in the vocabulary; `an` is added, not swapped in.
+- The text now needs fewer tokens, so the sequence is shorter.
+- With real training data, frequent pieces keep growing: `i` + `n` → `in`, then `in` + `g` → `ing`.
+
+The same process as a picture:
 
 ```mermaid
 flowchart LR
@@ -275,7 +293,7 @@ flowchart LR
 - Modern LLM vocabularies are on the order of **hundreds of thousands** of tokens, covering many languages.
 - Train the tokenizer on text like your real use case (e.g. all the languages you need). Otherwise sequences get longer and the model slower.
 
-**BPE worked example.** Tiny corpus: `hug` ×10, `pug` ×5, `hugs` ×5.
+**BPE worked example with two merges.** Tiny corpus: `hug` ×10, `pug` ×5, `hugs` ×5.
 
 | Step | Most frequent pair | New token | Words now look like |
 |---|---|---|---|

@@ -9,6 +9,14 @@ Dated session entries, newest first.
 **Next:** …
 -->
 
+## 2026-12-30
+**Learned:**
+- [BPE in simple terms](standford/stanfordcme295transformers&llms%7Cautumn2026%7Clecture1-transformers/01-transformers.md) — start from letters, find the most frequent pair in the training data ("an idea, an amazing course" → `an`), add it as a new token, repeat until the desired vocabulary size.
+
+**Confused by:** —
+
+**Next:** Continue Lecture 1 with special tokens and word representation.
+
 ## 2026-12-28
 **Learned:**
 - [CME295 Lecture 1](standford/stanfordcme295transformers&llms%7Cautumn2026%7Clecture1-transformers/01-transformers.md) — the different ways of tokenizing text: word, subword, character; a worked BPE example; WordPiece, Unigram and byte-level.
