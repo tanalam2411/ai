@@ -426,9 +426,59 @@ All the common ones:
 | `[BOS]` / `[EOS]` | beginning / end of sequence: `[BOS]` tells the model to start generating, `[EOS]` is how it says it has finished |
 | `[PAD]` | filler so sequences in a batch have equal length (hardware likes equal shapes) |
 
+**`[BOS]` and `[EOS]`: start and stop** ([32:55](https://www.youtube.com/watch?v=114i2Kz-LZA&t=1975s))
+
 ```text
-[BOS] What a cute teddy bear ! [EOS] [PAD] [PAD] [PAD]
+What a cute teddy bear!   →   [BOS] What a cute teddy bear ! [EOS]
 ```
+
+They matter most when *generating* text:
+
+```mermaid
+flowchart LR
+    A["We give: [BOS]<br/>start generating"] --> B["Model writes:<br/>What a cute teddy bear !"] --> C["Model outputs: [EOS]<br/>I have finished"] --> D["Program stops"]
+```
+
+Without `[BOS]` the model has nothing to predict the first word from. Without `[EOS]` the program doesn't know when to stop.
+
+**`[PAD]`: filler to make lengths equal** ([33:55](https://www.youtube.com/watch?v=114i2Kz-LZA&t=2035s))
+
+> My note: *"explaing padding properly as its confusing"*
+
+One sentence alone needs no padding. It is needed when several sentences are processed **together** (a *batch*), which is much faster on a GPU. A batch is stored as one rectangular grid, and sentences have different lengths, so the short ones are filled up to the longest:
+
+| | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|
+| Sentence 1 | `[BOS]` | What | a | cute | teddy | bear | ! | `[EOS]` |
+| Sentence 2 | `[BOS]` | I | love | it | . | `[EOS]` | `[PAD]` | `[PAD]` |
+| Sentence 3 | `[BOS]` | Hello | ! | `[EOS]` | `[PAD]` | `[PAD]` | `[PAD]` | `[PAD]` |
+
+Now every row has 8 tokens: a clean 3 × 8 grid. Like packing items of different sizes into identical boxes and filling the gaps with paper.
+
+- **Reading the slide:** the sentence has 8 tokens plus 3 `[PAD]`, so the target length there is 11, for example because another sentence in the batch has 11 tokens.
+- **Does `[PAD]` change the meaning?** No. An *attention mask* marks real tokens as 1 and padding as 0, and the model ignores the 0s:
+
+```text
+tokens   [BOS]  Hello  !  [EOS]  [PAD]  [PAD]  [PAD]  [PAD]
+mask       1      1    1    1      0      0      0      0
+```
+
+- **The cost:** padding takes up memory and computation for nothing, so sentences of similar length are often batched together.
+- **`[EOS]` vs `[PAD]`:** `[EOS]` carries meaning ("finished"); `[PAD]` carries none.
+
+**These names are not universal**
+- **Not exhaustive:** chat models also have tokens that mark who is speaking, *user* or *assistant*.
+- **Different conventions:** the same idea is written differently, and some models skip some tokens.
+
+| Model | Start | End | Padding |
+|---|---|---|---|
+| This lecture | `[BOS]` | `[EOS]` | `[PAD]` |
+| BERT | `[CLS]` | `[SEP]` | `[PAD]` |
+| T5 | none | `</s>` | `<pad>` |
+| GPT-2 | `<\|endoftext\|>` | `<\|endoftext\|>` | none by default |
+| Llama 3 | `<\|begin_of_text\|>` | `<\|end_of_text\|>` | none by default |
+
+(BERT's two only roughly match: they mainly mean "classification" and "separator".)
 
 **Out-of-vocabulary (OOV)**
 
