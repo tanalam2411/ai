@@ -20,12 +20,13 @@ Dated session entries, newest first.
 ## 2027-01-02
 **Learned:**
 - [CME295 Lecture 1, tokenization](standford/stanfordcme295transformers&llms%7Cautumn2026%7Clecture1-transformers/01-transformers.md) — my own pros and cons for word, character and subword level; out-of-vocabulary; model complexity grows with sequence length; how BPE handles words it has never seen.
+- Special tokens: dedicated tokens for things that aren't ordinary text; `[UNK]` stands for any out-of-vocabulary piece (`tedi bear` → `[UNK]` `bear`).
 
 **Confused by:**
 - "does not leverage root of word (bear - bears (but please check if its right example)" → yes, it is the lecturer's own example.
 - "model complexity is function (fn) of sequence lenght" → more tokens means more computation; see section 2.
 
-**Next:** Special tokens, then word representation.
+**Next:** `[BOS]`, `[EOS]` and `[PAD]`, then word representation.
 
 ## 2026-12-30
 **Learned:**

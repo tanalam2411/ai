@@ -397,7 +397,28 @@ The Hindi sentence is about 4× longer with GPT-2's vocabulary, so about 15× mo
 
 **Why not an enormous vocabulary, then?** Each token needs its own row in the embedding table and its own output probability, so the model gets bigger, and rare tokens are seen too seldom to be learned well.
 
-**Special tokens** (names vary by model):
+**Special tokens**
+
+Special tokens represent things we want to express in a sequence that are **not ordinary text**: "unknown piece here", "start", "end", "filler" ([31:40](https://www.youtube.com/watch?v=114i2Kz-LZA&t=1900s)). Names vary by model.
+
+**The unknown token `[UNK]`:** by convention, one dedicated token stands for any out-of-vocabulary piece of text. The lecture's slide, redrawn:
+
+```mermaid
+flowchart LR
+    subgraph VOC["Vocabulary V"]
+        direction TB
+        v1["teddy"]
+        v2["cute"]
+        v3["bear"]
+        v4["[UNK]"]
+    end
+    A["tedi"] -- "not in V" --> U["[UNK]"]
+    B["bear"] -- "in V" --> C["bear"]
+```
+
+`[UNK]` is **itself in the vocabulary**, so it has an ID and a vector like any other token. That is what lets the model keep going instead of failing on an unknown word.
+
+All the common ones:
 
 | Token | Meaning |
 |---|---|
