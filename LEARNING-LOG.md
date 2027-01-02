@@ -9,6 +9,14 @@ Dated session entries, newest first.
 **Next:** …
 -->
 
+## 2027-01-02
+**Learned:**
+- Started the LevelUp Labs AI System Design Bootcamp: [Lecture 1 — AI Concepts Every AI Engineer Should Know](levelup-labs/week-1/L1.md) — 70 years of AI in five eras, all through one airline support example; training vs inference, features and weights, prompt vs context, and agent = model + harness.
+
+**Confused by:** —
+
+**Next:** Take the Lecture 1 quiz; then Lecture 2 on LLMs (tokens, Transformer, context windows).
+
 ## 2026-12-30
 **Learned:**
 - [BPE in simple terms](standford/stanfordcme295transformers&llms%7Cautumn2026%7Clecture1-transformers/01-transformers.md) — start from letters, find the most frequent pair in the training data ("an idea, an amazing course" → `an`), add it as a new token, repeat until the desired vocabulary size.
