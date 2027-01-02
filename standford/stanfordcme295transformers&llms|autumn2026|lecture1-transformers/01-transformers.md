@@ -1,6 +1,6 @@
 # CME295 Lecture 1 — Transformers
 
-> **Date:** 2026-12-26 · **Updated:** 2026-12-30 · **Source:** Stanford CME295 (Afshine & Shervine Amidi), Autumn 2026, Lecture 1 — [video](https://www.youtube.com/watch?v=114i2Kz-LZA) · [slides](https://cme295.stanford.edu/slides/fall26-cme295-lecture1.pdf)
+> **Date:** 2026-12-26 · **Updated:** 2027-01-02 · **Source:** Stanford CME295 (Afshine & Shervine Amidi), Autumn 2026, Lecture 1 — [video](https://www.youtube.com/watch?v=114i2Kz-LZA) · [slides](https://cme295.stanford.edu/slides/fall26-cme295-lecture1.pdf)
 
 **The lecture in one line:** computers need text as numbers, and each method here fixes a weakness of the one before it, ending at the Transformer.
 
@@ -251,11 +251,18 @@ Subword     A | cute | ted | ##dy | bear | is | read | ##ing | .           9 tok
 Character   A|_|c|u|t|e|_|t|e|d|d|y|_|b|e|a|r|_|i|s|_|r|e|a|d|i|n|g|.     29 tokens
 ```
 
-| Level | Split | 🙂 | 😢 |
-|---|---|---|---|
-| **Word** | `teddy` `bear` `reading` | simple, interpretable | out-of-vocabulary (OOV) risk, large vocabulary, ignores word roots |
-| **Subword** | `ted` `##dy` `read` `##ing` | reuses roots, learned from data | extra work, depends on the training corpus |
-| **Character** | `t` `e` `d` `d` `y` | handles typos and casing, small vocabulary | long sequences so slow, units carry little meaning |
+| Level | Pros | Cons |
+|---|---|---|
+| **Word** (token = word) | simple, interpretable | vocabulary may be large; doesn't leverage word roots (`bear` / `bears`); risk of out-of-vocabulary |
+| **Character** (token = character) | robust to CASing and misspellings; small vocabulary | much longer sequences; much slower computations; embeddings not interpretable |
+| **Subword** (token = subword) | leverages word roots; learned from the data; shorter sequences than characters | extra work (the tokenizer must be trained); efficiency depends on the training corpus |
+
+**"Model complexity is a function of sequence length"** ([24:55](https://www.youtube.com/watch?v=114i2Kz-LZA&t=1495s)): *complexity* here means how much computation the model does, and *sequence length* is the number of tokens in the text. More tokens, more work. In a Transformer, attention compares every token with every token:
+
+| Tokens (n) | Comparisons (n × n) |
+|---|---|
+| 7 (words) | 49 |
+| 29 (characters) | 841, about 17× more for the same sentence |
 
 **The trade-off:** smaller units give a smaller vocabulary but longer sequences. Subword is the middle ground and by far the most popular today.
 
@@ -301,7 +308,15 @@ flowchart LR
 | 1 | `u` + `g` (20 times) | `ug` | `h ug` · `p ug` · `h ug s` |
 | 2 | `h` + `ug` (15 times) | `hug` | `hug` · `p ug` · `hug s` |
 
-Now `hug` is one token, and `hugs` reuses it as `hug` + `s`: that is "leveraging the root".
+**Using it on new text:** training happens once and saves the merge rules in order. New text is split into letters, then the same merges are replayed. `pugs` was never in the corpus, yet it works:
+
+```text
+p u g s   →  merge 1 (u + g)   →  p ug s   →  merge 2 (h + ug) doesn't apply   →  p | ug | s
+```
+
+With word-level tokens, `pugs` would have been `[UNK]`.
+
+Back to the corpus: `hug` is one token, and `hugs` reuses it as `hug` + `s`: that is "leveraging the root".
 
 **Subword methods you will hear about** (the lecture covers only BPE):
 
@@ -397,6 +412,8 @@ The Hindi sentence is about 4× longer with GPT-2's vocabulary, so about 15× mo
 **Out-of-vocabulary (OOV)**
 
 > My question: *"out of vocabulary? what does it mean, how it impacts etc"*
+
+**In short:** a word found at inference time that was not in the vocabulary built at training time. (Usually because it never appeared in the training data, but rare words can also be left out to keep the vocabulary small.)
 
 The vocabulary is fixed before the model is used. If your text contains something that isn't on the list, it has no ID, so no vector, so the model can't read it. The usual fallback is `[UNK]`.
 

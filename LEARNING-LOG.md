@@ -17,6 +17,16 @@ Dated session entries, newest first.
 
 **Next:** Take the Lecture 1 quiz; then Lecture 2 on LLMs (tokens, Transformer, context windows).
 
+## 2027-01-02
+**Learned:**
+- [CME295 Lecture 1, tokenization](standford/stanfordcme295transformers&llms%7Cautumn2026%7Clecture1-transformers/01-transformers.md) — my own pros and cons for word, character and subword level; out-of-vocabulary; model complexity grows with sequence length; how BPE handles words it has never seen.
+
+**Confused by:**
+- "does not leverage root of word (bear - bears (but please check if its right example)" → yes, it is the lecturer's own example.
+- "model complexity is function (fn) of sequence lenght" → more tokens means more computation; see section 2.
+
+**Next:** Special tokens, then word representation.
+
 ## 2026-12-30
 **Learned:**
 - [BPE in simple terms](standford/stanfordcme295transformers&llms%7Cautumn2026%7Clecture1-transformers/01-transformers.md) — start from letters, find the most frequent pair in the training data ("an idea, an amazing course" → `an`), add it as a new token, repeat until the desired vocabulary size.
