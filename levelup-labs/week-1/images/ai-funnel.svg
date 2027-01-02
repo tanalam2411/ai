@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 700" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Funnel: AI, machine learning, neural networks, deep learning, generative AI, LLMs">
+<rect width="900" height="700" rx="14" fill="#111a33"/>
+<path d="M30 40 L54 106 Q270 126 486 106 L510 40 Z" fill="#8fb5a3"/>
+<ellipse cx="270" cy="40" rx="240" ry="13" fill="#5f8a76"/>
+<text x="270" y="88" text-anchor="middle" font-size="21" font-weight="700" fill="#111a33">Artificial Intelligence</text>
+<line x1="516" y1="80" x2="532" y2="80" stroke="#4a5a85" stroke-dasharray="3 4"/>
+<text x="542" y="85" font-size="15" fill="#d5dcf0">systems doing tasks that need human intelligence</text>
+<path d="M63 142 L87 208 Q270 228 453 208 L477 142 Z" fill="#8fb0cc"/>
+<ellipse cx="270" cy="142" rx="207" ry="13" fill="#5a7fa0"/>
+<text x="270" y="190" text-anchor="middle" font-size="21" font-weight="700" fill="#111a33">Machine Learning</text>
+<line x1="483" y1="182" x2="532" y2="182" stroke="#4a5a85" stroke-dasharray="3 4"/>
+<text x="542" y="187" font-size="15" fill="#d5dcf0">learns from data, not hand-written rules</text>
+<path d="M96 244 L120 310 Q270 330 420 310 L444 244 Z" fill="#a3a8d6"/>
+<ellipse cx="270" cy="244" rx="174" ry="13" fill="#6f75ad"/>
+<text x="270" y="292" text-anchor="middle" font-size="21" font-weight="700" fill="#111a33">Neural Networks</text>
+<line x1="450" y1="284" x2="532" y2="284" stroke="#4a5a85" stroke-dasharray="3 4"/>
+<text x="542" y="289" font-size="15" fill="#d5dcf0">connected neurons with learned weights</text>
+<path d="M129 346 L153 412 Q270 432 387 412 L411 346 Z" fill="#bda3cc"/>
+<ellipse cx="270" cy="346" rx="141" ry="13" fill="#8a6b9e"/>
+<text x="270" y="394" text-anchor="middle" font-size="21" font-weight="700" fill="#111a33">Deep Learning</text>
+<line x1="417" y1="386" x2="532" y2="386" stroke="#4a5a85" stroke-dasharray="3 4"/>
+<text x="542" y="391" font-size="15" fill="#d5dcf0">many layers, learns its own features</text>
+<path d="M162 448 L186 514 Q270 534 354 514 L378 448 Z" fill="#f3cdb8"/>
+<ellipse cx="270" cy="448" rx="108" ry="13" fill="#cf9878"/>
+<text x="270" y="496" text-anchor="middle" font-size="21" font-weight="700" fill="#111a33">Generative AI</text>
+<line x1="384" y1="488" x2="532" y2="488" stroke="#4a5a85" stroke-dasharray="3 4"/>
+<text x="542" y="493" font-size="15" fill="#d5dcf0">creates new content</text>
+<line x1="270" y1="526" x2="270" y2="580" stroke="#d5dcf0" stroke-width="2"/>
+<rect x="165" y="580" width="210" height="56" rx="10" fill="#f8e3d8" stroke="#6b93ff" stroke-width="3"/>
+<text x="270" y="616" text-anchor="middle" font-size="22" font-weight="700" fill="#111a33">LLMs</text>
+<rect x="395" y="588" width="130" height="40" rx="9" fill="#2f62e8"/><text x="460" y="613" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">Most popular</text>
+<text x="542" y="613" font-size="15" fill="#d5dcf0">generate text</text></svg>

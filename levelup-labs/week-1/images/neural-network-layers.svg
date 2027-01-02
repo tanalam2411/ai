@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 370" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Three inputs fully connected to a layer of three neurons, then to two outputs">
+<rect width="800" height="370" rx="14" fill="#111a33"/>
+<line x1="130" y1="90" x2="400" y2="90" stroke="#7f8fbd" stroke-width="1.6"/>
+<line x1="130" y1="90" x2="400" y2="190" stroke="#7f8fbd" stroke-width="1.6"/>
+<line x1="130" y1="90" x2="400" y2="290" stroke="#7f8fbd" stroke-width="1.6"/>
+<line x1="130" y1="190" x2="400" y2="90" stroke="#7f8fbd" stroke-width="1.6"/>
+<line x1="130" y1="190" x2="400" y2="190" stroke="#7f8fbd" stroke-width="1.6"/>
+<line x1="130" y1="190" x2="400" y2="290" stroke="#7f8fbd" stroke-width="1.6"/>
+<line x1="130" y1="290" x2="400" y2="90" stroke="#7f8fbd" stroke-width="1.6"/>
+<line x1="130" y1="290" x2="400" y2="190" stroke="#7f8fbd" stroke-width="1.6"/>
+<line x1="130" y1="290" x2="400" y2="290" stroke="#7f8fbd" stroke-width="1.6"/>
+<line x1="400" y1="90" x2="670" y2="140" stroke="#7f8fbd" stroke-width="1.6"/>
+<line x1="400" y1="90" x2="670" y2="240" stroke="#7f8fbd" stroke-width="1.6"/>
+<line x1="400" y1="190" x2="670" y2="140" stroke="#7f8fbd" stroke-width="1.6"/>
+<line x1="400" y1="190" x2="670" y2="240" stroke="#7f8fbd" stroke-width="1.6"/>
+<line x1="400" y1="290" x2="670" y2="140" stroke="#7f8fbd" stroke-width="1.6"/>
+<line x1="400" y1="290" x2="670" y2="240" stroke="#7f8fbd" stroke-width="1.6"/>
+<circle cx="130" cy="90" r="40" fill="#8fb0cc"/>
+<text x="130" y="95" text-anchor="middle" font-size="15" font-weight="700" fill="#111a33">canceled</text>
+<circle cx="130" cy="190" r="40" fill="#8fb0cc"/>
+<text x="130" y="195" text-anchor="middle" font-size="15" font-weight="700" fill="#111a33">refund</text>
+<circle cx="130" cy="290" r="40" fill="#8fb0cc"/>
+<text x="130" y="295" text-anchor="middle" font-size="15" font-weight="700" fill="#111a33">!</text>
+<circle cx="400" cy="90" r="26" fill="#a3a8d6"/>
+<circle cx="400" cy="190" r="26" fill="#a3a8d6"/>
+<circle cx="400" cy="290" r="26" fill="#a3a8d6"/>
+<circle cx="670" cy="140" r="40" fill="#f3cdb8"/>
+<text x="670" y="145" text-anchor="middle" font-size="15" font-weight="700" fill="#111a33">Refunds</text>
+<circle cx="670" cy="240" r="40" fill="#f3cdb8"/>
+<text x="670" y="245" text-anchor="middle" font-size="15" font-weight="700" fill="#111a33">Baggage</text>
+<text x="130" y="32" text-anchor="middle" font-size="16" font-weight="700" fill="#d5dcf0">Inputs</text>
+<text x="400" y="32" text-anchor="middle" font-size="16" font-weight="700" fill="#d5dcf0">Layer of 3 neurons</text>
+<text x="670" y="32" text-anchor="middle" font-size="16" font-weight="700" fill="#d5dcf0">Output layer</text>
+<text x="265" y="350" text-anchor="middle" font-size="15" fill="#d5dcf0">3 × 3 = 9 weights</text>
+<text x="535" y="350" text-anchor="middle" font-size="15" fill="#d5dcf0">3 × 2 = 6 weights</text>
+</svg>
